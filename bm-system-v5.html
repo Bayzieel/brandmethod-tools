@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandMethod × Methodas — Internal System</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{
+  --bg:#F7F8FC;--bg2:#fff;--bg3:#F1F4FB;--bg4:#E8EDF8;
+  --blue:#2563EB;--bl:#EFF4FF;--bm:#DBEAFE;--bb:#93C5FD;
+  --teal:#0D9488;--tl:#F0FDFA;--tb:#5EEAD4;
+  --green:#059669;--gl:#ECFDF5;--gb:#6EE7B7;
+  --amber:#D97706;--al:#FFFBEB;--ab:#FDE68A;
+  --red:#DC2626;--rl:#FEF2F2;--rb:#FCA5A5;
+  --purple:#7C3AED;--pl:#F5F3FF;--pb:#C4B5FD;
+  --navy:#0F172A;--t1:#1E293B;--t2:#475569;--t3:#94A3B8;--t4:#CBD5E1;
+  --br:#E2E8F0;--br2:#BFDBFE;
+  --sh:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --sh2:0 4px 16px rgba(0,0,0,.09),0 2px 4px rgba(0,0,0,.06);
+  --sh3:0 8px 24px rgba(0,0,0,.1),0 2px 6px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t1);font-family:'DM Sans',sans-serif;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--t4);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:sticky;top:0;z-index:999;background:rgba(247,248,252,0.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--br);height:56px;display:flex;align-items:center;padding:0 1.5rem;gap:1.5rem;box-shadow:var(--sh)}
+.logo{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;flex-shrink:0;color:var(--navy)}
+.logo .b{color:var(--blue)}.logo .x{color:var(--t3);margin:0 3px}.logo .m{color:var(--teal)}
+.tabs{display:flex;gap:3px;overflow-x:auto;flex:1}.tabs::-webkit-scrollbar{display:none}
+.tab{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--t2);padding:6px 14px;border-radius:8px;cursor:pointer;white-space:nowrap;border:1px solid transparent;background:none;font-family:'DM Sans',sans-serif;transition:all .15s}
+.tab i{font-size:14px}.tab:hover{color:var(--t1);background:var(--bg3);border-color:var(--br)}
+.tab.on{color:var(--blue);background:var(--bl);border-color:var(--bb);font-weight:600}
+.chip{font-size:9px;font-weight:700;padding:2px 7px;border-radius:99px;letter-spacing:.04em}
+.cbm{background:var(--bm);color:var(--blue)}.cmt{background:var(--tl);color:var(--teal)}.cint{background:var(--al);color:var(--amber)}
+
+/* ── PAGES ── */
+.pg{display:none}.pg.on{display:block;animation:fi .25s ease}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.wrap{max-width:1060px;margin:0 auto;padding:2.5rem 1.5rem}
+
+/* ── PAGE HEADER ── */
+.ph{margin-bottom:2.5rem;padding-bottom:2rem;border-bottom:1px solid var(--br)}
+.ph-eye{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:8px;color:var(--t3)}
+.ph-eye i{font-size:13px;color:var(--blue)}
+.ph-h{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-bottom:8px;color:var(--navy)}
+.ph-h em{font-style:normal;color:var(--blue)}.ph-h em.t{color:var(--teal)}.ph-h em.a{color:var(--amber)}
+.ph-sub{font-size:14px;color:var(--t2);max-width:640px;line-height:1.75}
+.ph-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 12px;border-radius:99px;margin-top:12px}
+.ph-tag i{font-size:13px}
+.ph-tag.int{background:var(--al);color:var(--amber);border:1px solid var(--ab)}
+.ph-tag.pub{background:var(--gl);color:var(--green);border:1px solid var(--gb)}
+.ph-tag.info{background:var(--bl);color:var(--blue);border:1px solid var(--bb)}
+
+/* ── SECTION LABELS ── */
+.sl{display:flex;align-items:center;gap:12px;margin:2.5rem 0 1.2rem}
+.sl-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.sl-ic.b{background:var(--bl);color:var(--blue);border:1px solid var(--bb)}
+.sl-ic.t{background:var(--tl);color:var(--teal);border:1px solid var(--tb)}
+.sl-ic.g{background:var(--gl);color:var(--green);border:1px solid var(--gb)}
+.sl-ic.a{background:var(--al);color:var(--amber);border:1px solid var(--ab)}
+.sl-ic.p{background:var(--pl);color:var(--purple);border:1px solid var(--pb)}
+.sl-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--navy)}
+.sl-desc{font-size:12px;color:var(--t3);margin-top:1px}
+.sl-line{flex:1;height:1px;background:var(--br)}
+
+/* ── GRIDS ── */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:2rem}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:2rem}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:2rem}
+
+/* ── SERVICE CARDS ── */
+.card{background:var(--bg2);border:1px solid var(--br);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh);transition:box-shadow .2s,transform .15s}
+.card:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.card.slam{border-color:var(--gb);box-shadow:var(--sh),0 0 0 1px var(--gb)}
+.card.feat{border-color:var(--bb);box-shadow:var(--sh),0 0 0 1px var(--bb)}
+.card.soft{background:var(--bg3)}
+.card.tea{border-color:var(--tb)}
+.card.amb{border-color:var(--ab)}
+.card.free{border-color:var(--gb);border-style:dashed}
+
+.card-img{width:100%;height:100px;object-fit:cover;background:var(--bg3);display:block}
+.card-body{padding:1.1rem;display:flex;flex-direction:column;flex:1}
+.bdg{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:700;padding:3px 10px;border-radius:99px;margin-bottom:9px;letter-spacing:.04em;align-self:flex-start}
+.bdg i{font-size:11px}
+.bg{background:var(--gl);color:var(--green);border:1px solid var(--gb)}
+.bb2{background:var(--bl);color:var(--blue);border:1px solid var(--bb)}
+.bt{background:var(--tl);color:var(--teal);border:1px solid var(--tb)}
+.ba{background:var(--al);color:var(--amber);border:1px solid var(--ab)}
+.bm2{background:var(--bg3);color:var(--t2);border:1px solid var(--br)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--t2);background:var(--bg3);border:1px solid var(--br);padding:2px 8px;border-radius:99px;margin-bottom:9px}
+.pill i{font-size:11px}
+.cn{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--navy);margin-bottom:3px}
+.co{font-size:12px;color:var(--t2);margin-bottom:10px;line-height:1.55}
+.cp{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--navy);margin-bottom:2px}
+.cp.free{color:var(--green)}.cp.soft{font-size:14px;color:var(--t2);font-family:'DM Sans',sans-serif;font-weight:400}
+.cnote{font-size:11px;color:var(--t3);margin-bottom:10px}
+.cdiv{border:none;border-top:1px solid var(--br);margin:0 0 10px}
+.ci{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--t2);margin-bottom:5px;line-height:1.45}
+.ci i{font-size:13px;color:var(--green);margin-top:2px;flex-shrink:0}
+.ci.dim i{color:var(--t4)}.ci.dim{color:var(--t3)}
+.cta{margin-top:auto;padding-top:12px}
+.btn{display:block;width:100%;text-align:center;font-size:12px;font-weight:600;padding:9px 14px;border-radius:8px;cursor:pointer;transition:all .15s;border:none;font-family:'DM Sans',sans-serif;letter-spacing:.02em}
+.btn-g{background:var(--green);color:#fff}.btn-g:hover{background:#047857}
+.btn-b{background:var(--blue);color:#fff}.btn-b:hover{background:#1D4ED8}
+.btn-t{background:var(--teal);color:#fff}.btn-t:hover{background:#0F766E}
+.btn-n{background:var(--bg3);color:var(--t2);border:1px solid var(--br)}.btn-n:hover{background:var(--bg4)}
+.upsell{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--blue);margin-top:10px;padding-top:9px;border-top:1px solid var(--br)}
+.upsell i{font-size:12px}
+
+/* ── DIVIDERS ── */
+.divl{border:none;border-top:1px solid var(--br);margin:2.5rem 0}
+
+/* ── GUARANTEE ── */
+.gbox{border:1px solid var(--gb);border-radius:14px;padding:1.3rem 1.5rem;background:var(--gl);margin-bottom:1.8rem;display:flex;gap:14px;align-items:flex-start}
+.gbox-ic{font-size:28px;flex-shrink:0;margin-top:2px}
+.gt{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--green);margin-bottom:5px}
+.gd{font-size:13px;color:#065F46;line-height:1.7}
+.dbox{border:1px solid var(--br);border-radius:12px;padding:1.2rem 1.4rem;background:var(--bg2);margin-top:1.5rem;box-shadow:var(--sh)}
+.dtitle{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.di{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--t2);margin-bottom:6px;line-height:1.55}
+.di i{font-size:13px;margin-top:2px;flex-shrink:0}
+.di.yes i{color:var(--green)}.di.no i{color:var(--red)}.di.info i{color:var(--blue)}
+
+/* ── TABLE ── */
+.tbl{overflow-x:auto;border-radius:12px;border:1px solid var(--br);margin-bottom:2rem;box-shadow:var(--sh)}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:700px}
+thead th{text-align:left;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);padding:10px 14px;background:var(--bg3);border-bottom:1px solid var(--br)}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--br);color:var(--t2);vertical-align:top;line-height:1.5;background:var(--bg2)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--bl)}
+.tdp{color:var(--green);font-weight:700;font-family:'Syne',sans-serif}
+.tdw{color:var(--amber);font-weight:600}
+.tdd{color:var(--t3);font-size:11px}
+.tdi{color:var(--amber);font-size:10px;background:var(--al);border:1px solid var(--ab);border-radius:4px;padding:2px 7px;display:inline-flex;align-items:center;gap:3px}
+
+/* ── RULES ── */
+.rule{border-left:3px solid var(--blue);padding:.85rem 1.1rem;margin-bottom:.85rem;background:var(--bl);border-radius:0 10px 10px 0;box-shadow:var(--sh)}
+.rule.a{border-left-color:var(--amber);background:var(--al)}
+.rule.g{border-left-color:var(--green);background:var(--gl)}
+.rule.r{border-left-color:var(--red);background:var(--rl)}
+.rt{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.rt i{font-size:15px;color:var(--blue)}
+.rule.a .rt i{color:var(--amber)}.rule.g .rt i{color:var(--green)}.rule.r .rt i{color:var(--red)}
+.rd{font-size:12px;color:var(--t2);line-height:1.65}
+
+/* ── PRODUCT LIST ── */
+.plist{display:flex;flex-direction:column;gap:8px;margin-bottom:2rem}
+.pitem{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;border:1px solid var(--br);background:var(--bg2);box-shadow:var(--sh);transition:all .18s}
+.pitem:hover{border-color:var(--bb);box-shadow:var(--sh2);transform:translateX(3px)}
+.pitem-ic{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.pitem-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy)}
+.pitem-desc{font-size:12px;color:var(--t2);margin-top:1px;line-height:1.4}
+.pitem-price{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;white-space:nowrap;text-align:right}
+.ptag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap;margin-left:6px}
+
+/* ── FRAMEWORK CARDS ── */
+.fwg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:2rem}
+.fw{background:var(--bg2);border:1px solid var(--br);border-radius:12px;padding:1.1rem;box-shadow:var(--sh);transition:all .18s}
+.fw:hover{border-color:var(--tb);box-shadow:var(--sh2)}
+.fw-svc{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:4px;display:flex;align-items:center;gap:5px}
+.fw-svc i{font-size:12px}
+.fw-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.fw-ph{font-size:12px;color:var(--t3);font-style:italic;border:1px dashed var(--br);border-radius:6px;padding:.6rem .8rem;margin-bottom:8px;line-height:1.55;background:var(--bg3)}
+.fw-mod{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--t2);margin-bottom:5px}
+.fw-mod-num{width:18px;height:18px;border-radius:50%;background:var(--bl);border:1px solid var(--bb);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--blue);flex-shrink:0}
+
+/* ── FUNNEL LADDER ── */
+.lrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-radius:10px;border:1px solid var(--br);background:var(--bg2);margin-bottom:8px;box-shadow:var(--sh)}
+.lstep{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;background:var(--bl);border:1px solid var(--bb);border-radius:6px;padding:4px 10px;white-space:nowrap;color:var(--blue)}
+.larr{color:var(--t4);font-size:14px;display:flex;align-items:center}
+.llab{font-size:11px;font-weight:700;color:var(--t3);background:var(--bg3);border-radius:5px;padding:2px 8px;white-space:nowrap}
+
+/* ── FLOW DIAGRAM NODES ── */
+.flow-scroll{overflow-x:auto;padding:1rem 0;margin-bottom:1rem}
+.flow-row{display:flex;align-items:flex-start;gap:0;min-width:900px}
+.fnode{display:flex;flex-direction:column;align-items:center;position:relative;flex:1}
+.fnode-box{background:var(--bg2);border:1px solid var(--br);border-radius:14px;padding:0;width:120px;box-shadow:var(--sh2);overflow:hidden;transition:box-shadow .2s,transform .15s}
+.fnode-box:hover{box-shadow:var(--sh3);transform:translateY(-3px)}
+.fnode-box.blue{border-color:var(--bb)}
+.fnode-box.green{border-color:var(--gb)}
+.fnode-box.amber{border-color:var(--ab)}
+.fnode-box.purple{border-color:var(--pb)}
+.fnode-box.teal{border-color:var(--tb)}
+.fnode-box.red{border-color:var(--rb)}
+.fnode-img{width:100%;height:60px;object-fit:cover;display:block}
+.fnode-inner{padding:.7rem .6rem;text-align:center}
+.fnode-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:15px}
+.fnode-num{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--t3);margin-bottom:3px}
+.fnode-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--navy);line-height:1.3;margin-bottom:3px}
+.fnode-desc{font-size:10px;color:var(--t2);line-height:1.45}
+.fnode-note{font-size:10px;font-weight:600;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:3px}
+
+.fconnect{display:flex;align-items:center;justify-content:center;padding:0 4px;padding-top:80px;flex-shrink:0;width:36px}
+.farr{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--bb)}
+.farr-line{width:2px;height:24px;background:var(--bb)}
+.farr i{font-size:16px;color:var(--blue)}
+
+/* ── ROW 2 FLOW (steps 5-7) ── */
+.flow-row2{display:flex;align-items:flex-start;gap:0;min-width:700px;justify-content:center}
+
+/* ── CONVERGE ── */
+.converge{background:linear-gradient(135deg,var(--bl),var(--tl));border:2px solid var(--bb);border-radius:16px;padding:1.5rem 2rem;text-align:center;margin:1.5rem 0;box-shadow:var(--sh2)}
+.converge-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.converge-sub{font-size:13px;color:var(--t2)}
+
+/* ── PYRAMID ── */
+.pyramid-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:1.5rem 0 2rem;width:100%}
+.py-tier{display:flex;align-items:center;justify-content:space-between;border-radius:10px;border:1px solid;padding:14px 22px;transition:all .2s;cursor:default;position:relative;overflow:hidden}
+.py-tier::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px}
+.py-tier:hover{transform:scale(1.01);box-shadow:var(--sh2)}
+.py1{background:#ECFDF5;border-color:#6EE7B7;width:100%}.py1::before{background:var(--green)}
+.py2{background:#FFFBEB;border-color:#FDE68A;width:90%}.py2::before{background:var(--amber)}
+.py3{background:#EFF4FF;border-color:#BFDBFE;width:80%}.py3::before{background:var(--blue)}
+.py4{background:#F5F3FF;border-color:#C4B5FD;width:70%}.py4::before{background:var(--purple)}
+.py5{background:#F0FDFA;border-color:#5EEAD4;width:60%}.py5::before{background:var(--teal)}
+.py6{background:#FFFBEB;border-color:#FCD34D;width:50%}.py6::before{background:var(--amber)}
+.py-left{display:flex;align-items:center;gap:14px}
+.py-emoji{font-size:24px;flex-shrink:0}
+.py-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--navy)}
+.py-desc{font-size:12px;color:var(--t2);margin-top:2px;line-height:1.4}
+.py-price{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;text-align:right;white-space:nowrap}
+.py-arr{color:var(--t4);font-size:20px;text-align:center;line-height:1;margin:0 auto}
+
+/* ── INFO BOX ── */
+.info-box{background:var(--bl);border:1px solid var(--bb);border-radius:12px;padding:1rem 1.2rem;margin-bottom:1.5rem;display:flex;gap:12px;align-items:flex-start}
+.info-box i{font-size:18px;color:var(--blue);flex-shrink:0;margin-top:2px}
+.info-box p{font-size:13px;color:var(--t1);line-height:1.65}
+
+@media(max-width:700px){
+  .ph-h{font-size:22px}
+  nav{padding:0 1rem}
+  .wrap{padding:1.5rem 1rem}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .flow-row,.flow-row2{min-width:700px}
+  .py2,.py3,.py4,.py5,.py6{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo"><span class="b">Brand</span>Method<span class="x">×</span><span class="m">Methodas</span></div>
+  <div class="tabs">
+    <button class="tab on" onclick="sw('p1',this)"><i class="ti ti-git-branch"></i> Flow & Funnel</button>
+    <button class="tab" onclick="sw('p2',this)"><i class="ti ti-layout-grid"></i> Services <span class="chip cbm">BM</span></button>
+    <button class="tab" onclick="sw('p3',this)"><i class="ti ti-lock"></i> Internal <span class="chip cint">TEAM</span></button>
+    <button class="tab" onclick="sw('p4',this)"><i class="ti ti-package"></i> Products <span class="chip cmt">MT</span></button>
+    <button class="tab" onclick="sw('p5',this)"><i class="ti ti-circuit-cell"></i> Frameworks <span class="chip cmt">MT</span></button>
+  </div>
+</nav>
+
+<!-- ══════════════════════
+     PAGE 1 — FLOW & FUNNEL
+══════════════════════ -->
+<div id="p1" class="pg on">
+<div class="wrap">
+
+  <div class="ph">
+    <div class="ph-eye"><i class="ti ti-git-branch"></i> Page 1 of 5 — Flow & Funnel</div>
+    <h1 class="ph-h">How the whole system <em>works</em></h1>
+    <p class="ph-sub">The full client journey for BrandMethod — from first touch to paid, delivered, and upsold. Plus the complete Methodas product pyramid showing how education feeds the agency.</p>
+  </div>
+
+  <!-- BM FLOW SECTION LABEL -->
+  <div class="sl">
+    <div class="sl-ic b"><i class="ti ti-arrows-right"></i></div>
+    <div><div class="sl-name">BrandMethod — client flow diagram</div><div class="sl-desc">Every slam dunk offer follows this exact sequence — automated, no manual chasing</div></div>
+    <div class="sl-line"></div>
+  </div>
+
+  <!-- ROW 1: STEPS 1-4 -->
+  <div class="flow-scroll">
+    <div class="flow-row">
+
+      <div class="fnode">
+        <div class="fnode-box blue">
+          <img class="fnode-img" src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=240&h=120&fit=crop&auto=format" alt="client sees offer">
+          <div class="fnode-inner">
+            <div class="fnode-icon" style="background:var(--bl);color:var(--blue)"><i class="ti ti-eye"></i></div>
+            <div class="fnode-num">Step 1</div>
+            <div class="fnode-title">Client Sees the Offer</div>
+            <div class="fnode-desc">Ad, DM, or website. Clear pricing, timeline & guarantee badge above the fold.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fconnect"><div class="farr"><div class="farr-line"></div><i class="ti ti-arrow-right"></i></div></div>
+
+      <div class="fnode">
+        <div class="fnode-box green">
+          <img class="fnode-img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=240&h=120&fit=crop&auto=format" alt="payment">
+          <div class="fnode-inner">
+            <div class="fnode-icon" style="background:var(--gl);color:var(--green)"><i class="ti ti-credit-card"></i></div>
+            <div class="fnode-num">Step 2</div>
+            <div class="fnode-title">💳 Pays Online</div>
+            <div class="fnode-desc">ToyyibPay — FPX or card. Full payment. No sales call needed.</div>
+            <div class="fnode-note" style="color:var(--green)"><i class="ti ti-check"></i> Automated</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fconnect"><div class="farr"><div class="farr-line"></div><i class="ti ti-arrow-right"></i></div></div>
+
+      <div class="fnode">
+        <div class="fnode-box amber">
+          <img class="fnode-img" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=240&h=120&fit=crop&auto=format" alt="questionnaire">
+          <div class="fnode-inner">
+            <div class="fnode-icon" style="background:var(--al);color:var(--amber)"><i class="ti ti-file-description"></i></div>
+            <div class="fnode-num">Step 3</div>
+            <div class="fnode-title">📋 Auto Questionnaire</div>
+            <div class="fnode-desc">Instant redirect to Typeform. Team notified with payment + answers.</div>
+            <div class="fnode-note" style="color:var(--amber)"><i class="ti ti-clock"></i> Clock starts here</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fconnect"><div class="farr"><div class="farr-line"></div><i class="ti ti-arrow-right"></i></div></div>
+
+      <div class="fnode">
+        <div class="fnode-box purple">
+          <img class="fnode-img" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=240&h=120&fit=crop&auto=format" alt="team kickoff">
+          <div class="fnode-inner">
+            <div class="fnode-icon" style="background:var(--pl);color:var(--purple)"><i class="ti ti-rocket"></i></div>
+            <div class="fnode-num">Step 4</div>
+            <div class="fnode-title">🚀 Kickoff 24–48hrs</div>
+            <div class="fnode-desc">Team assigned. Client gets welcome email with timeline & next steps.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fconnect"><div class="farr"><div class="farr-line"></div><i class="ti ti-arrow-right"></i></div></div>
+
+      <div class="fnode">
+        <div class="fnode-box blue">
+          <img class="fnode-img" src="https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=240&h=120&fit=crop&auto=format" alt="work in progress">
+          <div class="fnode-inner">
+            <div class="fnode-icon" style="background:var(--bl);color:var(--blue)"><i class="ti ti-tools"></i></div>
+            <div class="fnode-num">Step 5</div>
+            <div class="fnode-title">⚙️ Work Begins</div>
+            <div class="fnode-desc">Milestones delivered. Client updated. Written approval locked at each stage.</div>
+            <div class="fnode-note" style="color:var(--green)"><i class="ti ti-shield-check"></i> Written = refund protection</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ARROW DOWN TO ROW 2 -->
+  <div style="text-align:center;color:var(--bb);font-size:22px;margin:4px 0"><i class="ti ti-arrow-down"></i></div>
+
+  <!-- ROW 2: STEPS 6-7 + CONVERGE -->
+  <div class="flow-scroll">
+    <div class="flow-row2">
+
+      <div class="fnode">
+        <div class="fnode-box green">
+          <img class="fnode-img" src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=240&h=120&fit=crop&auto=format" alt="delivery">
+          <div class="fnode-inner">
+            <div class="fnode-icon" style="background:var(--gl);color:var(--green)"><i class="ti ti-clipboard-check"></i></div>
+            <div class="fnode-num">Step 6</div>
+            <div class="fnode-title">✅ Delivery & Sign-off</div>
+            <div class="fnode-desc">Final assets delivered. Testimonial requested. Portfolio permission obtained.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fconnect"><div class="farr"><div class="farr-line"></div><i class="ti ti-arrow-right"></i></div></div>
+
+      <div class="fnode">
+        <div class="fnode-box teal">
+          <img class="fnode-img" src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=240&h=120&fit=crop&auto=format" alt="upsell">
+          <div class="fnode-inner">
+            <div class="fnode-icon" style="background:var(--tl);color:var(--teal)"><i class="ti ti-trending-up"></i></div>
+            <div class="fnode-num">Step 7</div>
+            <div class="fnode-title">📈 Upsell — 7 days</div>
+            <div class="fnode-desc">"Want to talk about the next step?" Let the quality sell it. No pressure.</div>
+            <div class="fnode-note" style="color:var(--teal)"><i class="ti ti-arrow-right"></i> RM290 → RM30,000</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fconnect"><div class="farr"><div class="farr-line"></div><i class="ti ti-arrow-right"></i></div></div>
+
+      <div class="fnode" style="flex:1.5">
+        <div class="fnode-box teal" style="width:100%;max-width:200px">
+          <img class="fnode-img" src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?w=240&h=120&fit=crop&auto=format" alt="premium engagement" style="height:60px">
+          <div class="fnode-inner">
+            <div class="fnode-icon" style="background:var(--al);color:var(--amber);margin:0 auto 6px"><i class="ti ti-crown"></i></div>
+            <div class="fnode-num">Destination</div>
+            <div class="fnode-title">👑 Premium Engagement</div>
+            <div class="fnode-desc">RM30k–60k+ full BrandMethod or Methodas OS retainer. Entry offers exist to earn this trust.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- UPGRADE LADDER -->
+  <div class="sl" style="margin-top:2.5rem">
+    <div class="sl-ic b"><i class="ti ti-stairs-up"></i></div>
+    <div><div class="sl-name">The upgrade ladder — every entry offer paths here</div></div>
+    <div class="sl-line"></div>
+  </div>
+  <div>
+    <div class="lrow"><span class="llab">🎨 Logo</span><span class="lstep">RM290</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">RM1,990</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">RM7,900 Brand Foundation</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">RM16,000</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">RM30k+ Full Architecture</span></div>
+    <div class="lrow"><span class="llab">🌐 Website</span><span class="lstep">RM1,900</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">RM4,900</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">Social Media / Ads</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">Corporate Website</span></div>
+    <div class="lrow"><span class="llab">📱 App</span><span class="lstep">RM4,900</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">RM12,000</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">RM18k+ Enterprise</span></div>
+    <div class="lrow"><span class="llab">📊 Strategy</span><span class="lstep">RM4,900 Sprint</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">Full Growth Architecture</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">Full BrandMethod Engagement</span></div>
+    <div class="lrow"><span class="llab">🤖 Automation</span><span class="lstep">RM2,900</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">Full Automation</span><span class="larr"><i class="ti ti-arrow-right"></i></span><span class="lstep">Methodas OS</span></div>
+  </div>
+
+  <div class="divl"></div>
+
+  <!-- METHODAS PYRAMID -->
+  <div class="sl">
+    <div class="sl-ic t"><i class="ti ti-filter"></i></div>
+    <div><div class="sl-name">Methodas — product pyramid</div><div class="sl-desc">Widest at base (most volume, free), narrowest at top (highest value, premium). Each tier feeds the next.</div></div>
+    <div class="sl-line"></div>
+  </div>
+
+  <div class="info-box">
+    <i class="ti ti-info-circle"></i>
+    <p>The pyramid shows volume and value. Free = most people. Partnership = fewest, most valuable. Every tier is designed to move people up naturally — through trust, results, and the obvious next question.</p>
+  </div>
+
+  <div class="pyramid-wrap">
+
+    <div class="py-tier py1">
+      <div class="py-left"><div class="py-emoji">🎁</div><div><div class="py-name">Lead Generator</div><div class="py-desc">Free resources — company profile light, website framework, brand positioning guide. No barrier.</div></div></div>
+      <div class="py-price" style="color:var(--green)">FREE</div>
+    </div>
+    <div class="py-arr"><i class="ti ti-arrow-down"></i></div>
+
+    <div class="py-tier py2">
+      <div class="py-left"><div class="py-emoji">🛍️</div><div><div class="py-name">Micro Offer</div><div class="py-desc">Brand book samples, website walkthrough, company profile walkthrough, proposal + quotation templates.</div></div></div>
+      <div class="py-price" style="color:var(--amber)">RM99 – RM229</div>
+    </div>
+    <div class="py-arr"><i class="ti ti-arrow-down"></i></div>
+
+    <div class="py-tier py3">
+      <div class="py-left"><div class="py-emoji">🎓</div><div><div class="py-name">Affordable / Teach You</div><div class="py-desc">1–3 hour self-paced courses — logo creation, brand strategy, brand book. Lifetime access + monthly updates.</div></div></div>
+      <div class="py-price" style="color:var(--blue)">RM200 – RM2,000</div>
+    </div>
+    <div class="py-arr"><i class="ti ti-arrow-down"></i></div>
+
+    <div class="py-tier py4">
+      <div class="py-left"><div class="py-emoji">👥</div><div><div class="py-name">Regular / Do It With You</div><div class="py-desc">Live webinar + step-by-step coaching + bonuses. Membership community. Lifetime resources bundle.</div></div></div>
+      <div class="py-price" style="color:var(--purple)">RM5,000 – RM25,000</div>
+    </div>
+    <div class="py-arr"><i class="ti ti-arrow-down"></i></div>
+
+    <div class="py-tier py5">
+      <div class="py-left"><div class="py-emoji">⭐</div><div><div class="py-name">Premium / Do It For You</div><div class="py-desc">BrandMethod agency services — all 6 categories, fully executed. See Services page for full pricing.</div></div></div>
+      <div class="py-price" style="color:var(--teal)">RM290 – RM60k+</div>
+    </div>
+    <div class="py-arr"><i class="ti ti-arrow-down"></i></div>
+
+    <div class="py-tier py6">
+      <div class="py-left"><div class="py-emoji">🤝</div><div><div class="py-name">Partnership</div><div class="py-desc">Percentage share + upfront payment. Strategic partners building alongside BrandMethod and Methodas.</div></div></div>
+      <div class="py-price" style="color:var(--amber)">Negotiated</div>
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════
+     PAGE 2 — BM SERVICES
+══════════════════════ -->
+<div id="p2" class="pg">
+<div class="wrap">
+
+  <div class="ph">
+    <div class="ph-eye"><i class="ti ti-layout-grid"></i> Page 2 of 5 — BrandMethod Services</div>
+    <h1 class="ph-h">Public offer page — <em>what clients see</em></h1>
+    <p class="ph-sub">Six service categories. Slam dunk entry offers with money-back guarantee. Pay online for all fixed-price packages — no sales call needed at entry tier.</p>
+    <div class="ph-tag pub"><i class="ti ti-world"></i> Public-facing — website & ads</div>
+  </div>
+
+  <div class="gbox">
+    <div class="gbox-ic">🛡️</div>
+    <div>
+      <div class="gt">Money-back guarantee — all fixed-price offers</div>
+      <div class="gd">If we miss the agreed deadline, fail to deliver what was promised, or quality falls short of the agreed standard — you get your money back. We deliver what we promise or we don't keep your money. Full terms at the bottom of this page.</div>
+    </div>
+  </div>
+
+  <!-- LOGO -->
+  <div class="sl"><div class="sl-ic b"><i class="ti ti-vector-triangle"></i></div><div class="sl-name">🎨 Logo</div><div class="sl-line"></div></div>
+  <div class="g2">
+    <div class="card slam">
+      <img class="card-img" src="https://images.unsplash.com/photo-1626785774573-4b799315345d?w=600&h=200&fit=crop&auto=format" alt="logo design">
+      <div class="card-body">
+        <span class="bdg bg"><i class="ti ti-bolt"></i> Slam dunk — pay online</span>
+        <div class="pill"><i class="ti ti-clock"></i> 14-day delivery</div>
+        <div class="cn">Logo Starter</div>
+        <div class="co">3 concepts, 1 amendment, all files + colour guide. Done in 14 days. No fuss.</div>
+        <div class="cp">RM 290</div>
+        <div class="cnote">💰 Money-back guaranteed. Limited slots per month.</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>3 logo concepts</div>
+        <div class="ci"><i class="ti ti-check"></i>1 full amendment round</div>
+        <div class="ci"><i class="ti ti-check"></i>All file formats (PNG, SVG, PDF)</div>
+        <div class="ci"><i class="ti ti-check"></i>Colour palette guide</div>
+        <div class="cta"><a href="#" class="btn btn-g">Pay now — RM290</a></div>
+        <div class="upsell"><i class="ti ti-arrow-right"></i> Upgrade to Logo Premium or Brand Foundation anytime</div>
+      </div>
+    </div>
+    <div class="card feat">
+      <img class="card-img" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=600&h=200&fit=crop&auto=format" alt="premium logo">
+      <div class="card-body">
+        <span class="bdg bb2"><i class="ti ti-star"></i> Premium logo — pay online</span>
+        <div class="pill"><i class="ti ti-clock"></i> 21-day delivery</div>
+        <div class="cn">Logo Premium</div>
+        <div class="co">16 variations, custom font design, full colour scheme. Deep exploration built to last.</div>
+        <div class="cp">RM 1,990</div>
+        <div class="cnote">💰 Money-back guaranteed. 3 amendment rounds.</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>16 logo variations explored</div>
+        <div class="ci"><i class="ti ti-check"></i>3 full amendment rounds</div>
+        <div class="ci"><i class="ti ti-check"></i>Custom font design</div>
+        <div class="ci"><i class="ti ti-check"></i>Full colour scheme development</div>
+        <div class="ci"><i class="ti ti-check"></i>All file formats + source files</div>
+        <div class="cta"><a href="#" class="btn btn-b">Pay now — RM1,990</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BRANDING -->
+  <div class="sl"><div class="sl-ic b"><i class="ti ti-palette"></i></div><div class="sl-name">🖌️ Branding Services</div><div class="sl-line"></div></div>
+  <div class="g3">
+    <div class="card slam">
+      <img class="card-img" src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&h=200&fit=crop&auto=format" alt="brand foundation">
+      <div class="card-body">
+        <span class="bdg bg"><i class="ti ti-bolt"></i> Slam dunk — pay online</span>
+        <div class="pill"><i class="ti ti-clock"></i> 21-day delivery</div>
+        <div class="cn">Brand Foundation</div>
+        <div class="co">Full identity + strategy. Positioning, messaging, logo, brand book. The system your brand is missing.</div>
+        <div class="cp">RM 7,900</div>
+        <div class="cnote">💰 Money-back guaranteed. Unlimited amendments.</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>Brand positioning + messaging</div>
+        <div class="ci"><i class="ti ti-check"></i>Logo + full identity system</div>
+        <div class="ci"><i class="ti ti-check"></i>Brand voice + communication guide</div>
+        <div class="ci"><i class="ti ti-check"></i>80-page brand book</div>
+        <div class="ci"><i class="ti ti-check"></i>10 corporate + 8 marketing assets</div>
+        <div class="cta"><a href="#" class="btn btn-g">Pay now — RM7,900</a></div>
+        <div class="upsell"><i class="ti ti-arrow-right"></i> Most common path to full BrandMethod engagement</div>
+      </div>
+    </div>
+    <div class="card feat">
+      <img class="card-img" src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&h=200&fit=crop&auto=format" alt="brand growth">
+      <div class="card-body">
+        <span class="bdg bb2"><i class="ti ti-trending-up"></i> Growth — pay online</span>
+        <div class="pill"><i class="ti ti-clock"></i> 35-day delivery</div>
+        <div class="cn">Brand Growth System</div>
+        <div class="co">Complete brand architecture for scaling businesses. The system your competitors wish they'd built first.</div>
+        <div class="cp">RM 16,000</div>
+        <div class="cnote">💰 Money-back guaranteed. Dedicated team.</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>Everything in Brand Foundation</div>
+        <div class="ci"><i class="ti ti-check"></i>Competitor + market analysis</div>
+        <div class="ci"><i class="ti ti-check"></i>Full brand playbook + execution strategy</div>
+        <div class="ci"><i class="ti ti-check"></i>200-page brand book</div>
+        <div class="ci"><i class="ti ti-check"></i>Offer + product messaging system</div>
+        <div class="cta"><a href="#" class="btn btn-b">Pay now — RM16,000</a></div>
+      </div>
+    </div>
+    <div class="card soft">
+      <img class="card-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=400&h=200&fit=crop&auto=format" alt="premium branding">
+      <div class="card-body">
+        <span class="bdg bm2"><i class="ti ti-crown"></i> Premium</span>
+        <div class="pill"><i class="ti ti-clock"></i> Custom timeline</div>
+        <div class="cn">Full Brand Architecture</div>
+        <div class="co">End-to-end for businesses building to dominate their category. Bazil or 15+ year senior strategist.</div>
+        <div class="cp soft">From RM30,000 — contact us</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>Everything in Brand Growth System</div>
+        <div class="ci"><i class="ti ti-check"></i>Vision, mission + culture development</div>
+        <div class="ci"><i class="ti ti-check"></i>Advanced transformation frameworks</div>
+        <div class="ci"><i class="ti ti-check"></i>Ongoing advisory access</div>
+        <div class="cta"><a href="#" class="btn btn-n">Contact us</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEBSITE -->
+  <div class="sl"><div class="sl-ic b"><i class="ti ti-world"></i></div><div class="sl-name">🌐 Website</div><div class="sl-line"></div></div>
+  <div class="g3">
+    <div class="card slam">
+      <img class="card-img" src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=400&h=200&fit=crop&auto=format" alt="starter website">
+      <div class="card-body">
+        <span class="bdg bg"><i class="ti ti-bolt"></i> Slam dunk — pay online</span>
+        <div class="pill"><i class="ti ti-clock"></i> 3-week delivery</div>
+        <div class="cn">Starter Website</div>
+        <div class="co">5-page professional website with copywriting. Live in 3 weeks. No hidden fees.</div>
+        <div class="cp">RM 1,900</div>
+        <div class="cnote">💰 Money-back guaranteed. Maintenance optional RM350/mo.</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>5 pages + full copywriting</div>
+        <div class="ci"><i class="ti ti-check"></i>Mobile responsive + SSL</div>
+        <div class="ci"><i class="ti ti-check"></i>Conversion funnel setup</div>
+        <div class="cta"><a href="#" class="btn btn-g">Pay now — RM1,900</a></div>
+        <div class="upsell"><i class="ti ti-arrow-right"></i> Upgrade to Growth Website anytime</div>
+      </div>
+    </div>
+    <div class="card feat">
+      <img class="card-img" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=200&fit=crop&auto=format" alt="growth website">
+      <div class="card-body">
+        <span class="bdg bb2"><i class="ti ti-trending-up"></i> Growth — pay online</span>
+        <div class="pill"><i class="ti ti-clock"></i> 4-week delivery</div>
+        <div class="cn">Growth Website</div>
+        <div class="co">Conversion-optimised. Lead gen. Half-day photo + video shoot included.</div>
+        <div class="cp">RM 4,900</div>
+        <div class="cnote">💰 Money-back guaranteed. Unlimited revisions.</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>Up to 10 pages</div>
+        <div class="ci"><i class="ti ti-check"></i>Advanced funnels + lead generation</div>
+        <div class="ci"><i class="ti ti-check"></i>Email marketing integration</div>
+        <div class="ci"><i class="ti ti-check"></i>Half-day photo + video shoot</div>
+        <div class="cta"><a href="#" class="btn btn-b">Pay now — RM4,900</a></div>
+      </div>
+    </div>
+    <div class="card soft">
+      <img class="card-img" src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=400&h=200&fit=crop&auto=format" alt="corporate website">
+      <div class="card-body">
+        <span class="bdg bm2"><i class="ti ti-building-skyscraper"></i> Premium</span>
+        <div class="pill"><i class="ti ti-clock"></i> 6-week delivery</div>
+        <div class="cn">Corporate Website</div>
+        <div class="co">Enterprise web presence. Investor pages. Full video production. Advanced dashboards.</div>
+        <div class="cp soft">Let's talk scope</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>20+ pages</div>
+        <div class="ci"><i class="ti ti-check"></i>Investor + partner portals</div>
+        <div class="ci"><i class="ti ti-check"></i>Full video production</div>
+        <div class="cta"><a href="#" class="btn btn-n">Contact us</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div class="sl"><div class="sl-ic b"><i class="ti ti-device-mobile"></i></div><div class="sl-name">📱 App Development</div><div class="sl-line"></div></div>
+  <div class="g3">
+    <div class="card slam">
+      <img class="card-img" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=200&fit=crop&auto=format" alt="starter app">
+      <div class="card-body">
+        <span class="bdg bg"><i class="ti ti-bolt"></i> Entry — pay online</span>
+        <div class="pill"><i class="ti ti-clock"></i> 8–10 week delivery</div>
+        <div class="cn">Starter App</div>
+        <div class="co">Brand-aligned app. Core features. Single platform. Strategy session included.</div>
+        <div class="cp">RM 4,900</div>
+        <div class="cnote">💰 Money-back guaranteed. Discovery call before kickoff.</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>Brand-aligned UI/UX design</div>
+        <div class="ci"><i class="ti ti-check"></i>iOS or Android</div>
+        <div class="ci"><i class="ti ti-check"></i>Core features (scoped at discovery)</div>
+        <div class="cta"><a href="#" class="btn btn-g">Pay now — RM4,900</a></div>
+      </div>
+    </div>
+    <div class="card feat">
+      <img class="card-img" src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&h=200&fit=crop&auto=format" alt="growth app">
+      <div class="card-body">
+        <span class="bdg bb2"><i class="ti ti-trending-up"></i> Growth — pay online</span>
+        <div class="pill"><i class="ti ti-clock"></i> 12–16 week delivery</div>
+        <div class="cn">Growth App</div>
+        <div class="co">Full-featured. Both platforms. Admin dashboard. 3-month post-launch support.</div>
+        <div class="cp">RM 12,000</div>
+        <div class="cnote">💰 Money-back guaranteed.</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>iOS + Android</div>
+        <div class="ci"><i class="ti ti-check"></i>Advanced feature development</div>
+        <div class="ci"><i class="ti ti-check"></i>Admin dashboard + analytics</div>
+        <div class="ci"><i class="ti ti-check"></i>3-month post-launch support</div>
+        <div class="cta"><a href="#" class="btn btn-b">Pay now — RM12,000</a></div>
+      </div>
+    </div>
+    <div class="card soft">
+      <img class="card-img" src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?w=400&h=200&fit=crop&auto=format" alt="enterprise app">
+      <div class="card-body">
+        <span class="bdg bm2"><i class="ti ti-building"></i> Premium</span>
+        <div class="cn">Enterprise App</div>
+        <div class="co">Complex architecture. Custom integrations. Enterprise security. Dedicated team.</div>
+        <div class="cp soft">Scoped per project</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>Everything in Growth App</div>
+        <div class="ci"><i class="ti ti-check"></i>Custom integrations + APIs</div>
+        <div class="ci"><i class="ti ti-check"></i>Enterprise security + compliance</div>
+        <div class="cta"><a href="#" class="btn btn-n">Contact us</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRATEGY -->
+  <div class="sl"><div class="sl-ic b"><i class="ti ti-chart-arrows"></i></div><div class="sl-name">📊 Business Strategy</div><div class="sl-line"></div></div>
+  <div class="g2">
+    <div class="card slam">
+      <img class="card-img" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&h=200&fit=crop&auto=format" alt="strategy sprint">
+      <div class="card-body">
+        <span class="bdg bg"><i class="ti ti-bolt"></i> Slam dunk — pay online</span>
+        <div class="cn">Strategy Sprint</div>
+        <div class="co">Positioning, growth roadmap, 90-day execution plan. Delivered by Bazil or a 15+ year senior strategist personally.</div>
+        <div class="cp">RM 4,900</div>
+        <div class="cnote">💰 Money-back guaranteed. Deliverable-based.</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>Market + competitor analysis</div>
+        <div class="ci"><i class="ti ti-check"></i>Brand positioning strategy</div>
+        <div class="ci"><i class="ti ti-check"></i>Growth architecture roadmap</div>
+        <div class="ci"><i class="ti ti-check"></i>Offer + pricing architecture review</div>
+        <div class="ci"><i class="ti ti-check"></i>90-day execution plan</div>
+        <div class="cta"><a href="#" class="btn btn-g">Pay now — RM4,900</a></div>
+        <div class="upsell"><i class="ti ti-arrow-right"></i> Highest conversion to full BrandMethod engagement</div>
+      </div>
+    </div>
+    <div class="card soft">
+      <img class="card-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=200&fit=crop&auto=format" alt="full strategy">
+      <div class="card-body">
+        <span class="bdg bm2"><i class="ti ti-crown"></i> Premium</span>
+        <div class="cn">Full Growth Architecture</div>
+        <div class="co">End-to-end strategy for founders scaling to RM1M+. Built on BrandMethod's proprietary frameworks.</div>
+        <div class="cp soft">Let's talk scope</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>Everything in Strategy Sprint</div>
+        <div class="ci"><i class="ti ti-check"></i>Full business model audit</div>
+        <div class="ci"><i class="ti ti-check"></i>Revenue model architecture</div>
+        <div class="ci"><i class="ti ti-check"></i>Ongoing advisory access</div>
+        <div class="cta"><a href="#" class="btn btn-n">Contact us</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTOMATION -->
+  <div class="sl"><div class="sl-ic b"><i class="ti ti-robot"></i></div><div class="sl-name">🤖 Business Automation</div><div class="sl-line"></div></div>
+  <div class="g2">
+    <div class="card slam">
+      <img class="card-img" src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600&h=200&fit=crop&auto=format" alt="automation">
+      <div class="card-body">
+        <span class="bdg bg"><i class="ti ti-bolt"></i> Slam dunk — pay online</span>
+        <div class="pill"><i class="ti ti-calendar"></i> 4 sessions × 90 minutes</div>
+        <div class="cn">Automation Kickstart</div>
+        <div class="co">AI tools, SOPs, and frameworks. Build the systems that free you from daily operations — in 4 structured sessions.</div>
+        <div class="cp">RM 2,900</div>
+        <div class="cnote">💰 Money-back guaranteed. Recordings included.</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>4 × 90-min private sessions</div>
+        <div class="ci"><i class="ti ti-check"></i>Business automation framework</div>
+        <div class="ci"><i class="ti ti-check"></i>AI tools integration guide</div>
+        <div class="ci"><i class="ti ti-check"></i>SOP + workflow templates</div>
+        <div class="ci"><i class="ti ti-check"></i>Session recordings included</div>
+        <div class="cta"><a href="#" class="btn btn-g">Pay now — RM2,900</a></div>
+        <div class="upsell"><i class="ti ti-arrow-right"></i> Natural path into Methodas OS onboarding</div>
+      </div>
+    </div>
+    <div class="card soft">
+      <img class="card-img" src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=600&h=200&fit=crop&auto=format" alt="full automation">
+      <div class="card-body">
+        <span class="bdg bm2"><i class="ti ti-settings"></i> Premium</span>
+        <div class="cn">Full Automation System</div>
+        <div class="co">Done-with-you or done-for-you. Full AI stack, custom SOP library, team training, ongoing optimisation.</div>
+        <div class="cp soft">Let's talk scope</div>
+        <hr class="cdiv">
+        <div class="ci"><i class="ti ti-check"></i>Everything in Automation Kickstart</div>
+        <div class="ci"><i class="ti ti-check"></i>Full AI stack setup + integration</div>
+        <div class="ci"><i class="ti ti-check"></i>Custom SOP library built</div>
+        <div class="ci"><i class="ti ti-check"></i>Team training + onboarding</div>
+        <div class="cta"><a href="#" class="btn btn-n">Contact us</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="dbox">
+    <div class="dtitle"><i class="ti ti-shield-check"></i> 🛡️ Money-back guarantee — full terms</div>
+    <div class="di yes"><i class="ti ti-check"></i>✅ Guaranteed if BrandMethod misses the agreed delivery deadline without prior notice.</div>
+    <div class="di yes"><i class="ti ti-check"></i>✅ Guaranteed if deliverables don't match what was explicitly listed in the package at purchase.</div>
+    <div class="di yes"><i class="ti ti-check"></i>✅ Guaranteed if quality is demonstrably below professional standard as agreed in the project brief.</div>
+    <div class="di no"><i class="ti ti-x"></i>❌ Not applicable if client delays by failing to submit onboarding questionnaire within 5 business days.</div>
+    <div class="di no"><i class="ti ti-x"></i>❌ Not applicable if client requests scope changes after project commencement.</div>
+    <div class="di no"><i class="ti ti-x"></i>❌ Not applicable if client has already approved a milestone or deliverable in writing.</div>
+    <div class="di no"><i class="ti ti-x"></i>❌ Not applicable for subjective dissatisfaction where work meets the agreed brief.</div>
+    <div class="di info"><i class="ti ti-info-circle"></i>ℹ️ Refund claims must be submitted within 7 days of the missed deadline or delivery issue.</div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════
+     PAGE 3 — INTERNAL
+══════════════════════ -->
+<div id="p3" class="pg">
+<div class="wrap">
+
+  <div class="ph">
+    <div class="ph-eye"><i class="ti ti-lock"></i> Page 3 of 5 — Internal Detail</div>
+    <h1 class="ph-h">Team reference — <em class="a">do not share with clients</em></h1>
+    <p class="ph-sub">Pricing floors, delivery ownership, margin targets, upsell triggers, and refund protocol. Everything the team needs to execute correctly and consistently.</p>
+    <div class="ph-tag int"><i class="ti ti-lock"></i> 🔒 Internal only — BrandMethod team</div>
+  </div>
+
+  <div class="sl"><div class="sl-ic a"><i class="ti ti-table"></i></div><div class="sl-name">📋 Full pricing + delivery table</div><div class="sl-line"></div></div>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Package</th><th>Public price</th><th>Margin / note</th><th>Delivered by</th><th>Timeline</th><th>Upsell target</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Logo Starter</strong></td><td class="tdp">RM 290</td><td class="tdd">🟡 Volume play. Low margin. Pipeline entry.</td><td>Junior designer</td><td>14 days</td><td class="tdw">→ Logo Premium / Brand Foundation</td></tr>
+        <tr><td><strong>Logo Premium</strong></td><td class="tdp">RM 1,990</td><td class="tdd">🟢 Healthy margin. Design-focused.</td><td>Senior designer</td><td>21 days</td><td class="tdw">→ Brand Foundation</td></tr>
+        <tr><td><strong>Brand Foundation</strong></td><td class="tdp">RM 7,900</td><td class="tdd">🟢 Target 50% margin. Core offer.</td><td>Brand strategist</td><td>21 days</td><td class="tdw">→ Brand Growth System</td></tr>
+        <tr><td><strong>Brand Growth System</strong></td><td class="tdp">RM 16,000</td><td class="tdd">🟢 Target 55% margin.</td><td>Senior strategist</td><td>35 days</td><td class="tdw">→ Full Brand Architecture</td></tr>
+        <tr><td><strong>Full Brand Architecture</strong></td><td class="tdp">From RM 30,000</td><td class="tdd">🟢 Negotiate per scope.</td><td>Bazil / senior</td><td>Custom</td><td class="tdw">→ Retainer / Methodas</td></tr>
+        <tr><td><strong>Starter Website</strong></td><td class="tdp">RM 1,900</td><td class="tdd">🟡 Volume play. Pipeline entry.</td><td>Web team</td><td>3 weeks</td><td class="tdw">→ Growth Website / Ads</td></tr>
+        <tr><td><strong>Growth Website</strong></td><td class="tdp">RM 4,900</td><td class="tdd">🟢 Target 50% margin.</td><td>Web team + designer</td><td>4 weeks</td><td class="tdw">→ Corporate / Social</td></tr>
+        <tr><td><strong>Corporate Website</strong></td><td class="tdp">Contact Us</td><td class="tdd">🟢 Negotiate per scope.</td><td>Full team</td><td>6 weeks</td><td class="tdw">→ Retainer</td></tr>
+        <tr><td><strong>Starter App</strong></td><td class="tdp">RM 4,900</td><td class="tdd">🟡 Low margin. Pipeline play.</td><td>Dev team</td><td>8–10 wks</td><td class="tdw">→ Growth App</td></tr>
+        <tr><td><strong>Growth App</strong></td><td class="tdp">RM 12,000</td><td class="tdd">🟢 Target 45% margin.</td><td>Dev team</td><td>12–16 wks</td><td class="tdw">→ Enterprise App</td></tr>
+        <tr><td><strong>Enterprise App</strong></td><td class="tdp">From RM 18,000</td><td><span class="tdi"><i class="ti ti-lock"></i> 🔒 DO NOT show publicly</span></td><td>Full dev team</td><td>Custom</td><td class="tdw">→ Retainer</td></tr>
+        <tr><td><strong>Strategy Sprint</strong></td><td class="tdp">RM 4,900</td><td class="tdd">🟢 High margin. Time-based.</td><td>Bazil / senior strategist</td><td>Structured</td><td class="tdw">→ Full Growth Architecture</td></tr>
+        <tr><td><strong>Full Growth Architecture</strong></td><td class="tdp">Contact Us</td><td class="tdd">🟢 Negotiate. Bazil personally.</td><td>Bazil</td><td>Custom</td><td class="tdw">→ Retainer / Methodas</td></tr>
+        <tr><td><strong>Automation Kickstart</strong></td><td class="tdp">RM 2,900</td><td class="tdd">🟢 High margin. 4 sessions.</td><td>Bazil / senior</td><td>4 sessions</td><td class="tdw">→ Full Automation / Methodas</td></tr>
+        <tr><td><strong>Full Automation System</strong></td><td class="tdp">Contact Us</td><td class="tdd">🟢 Bundle with Methodas OS.</td><td>Bazil + ops</td><td>Custom</td><td class="tdw">→ Methodas OS retainer</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sl"><div class="sl-ic b"><i class="ti ti-arrow-up-circle"></i></div><div class="sl-name">🎯 Upsell trigger rules — team must follow</div><div class="sl-line"></div></div>
+  <div class="rule"><div class="rt"><i class="ti ti-vector-triangle"></i> 🎨 Logo Starter → Logo Premium or Brand Foundation</div><div class="rd">At first concept delivery: "Now that you've seen what's possible — want to explore the full identity system?" Never pitch before they've seen the work. The work does the selling.</div></div>
+  <div class="rule"><div class="rt"><i class="ti ti-world"></i> 🌐 Website Starter → Growth Website or Ads</div><div class="rd">At site launch: "Your site is live. Do you have a plan to drive traffic to it?" Opens the ads or social media conversation naturally without pressure.</div></div>
+  <div class="rule"><div class="rt"><i class="ti ti-palette"></i> 🖌️ Brand Foundation → Brand Growth System</div><div class="rd">At brand book delivery: show them the next tier. "This is what we built. Here's what the full system looks like." Let the quality close the deal.</div></div>
+  <div class="rule"><div class="rt"><i class="ti ti-chart-arrows"></i> 📊 Strategy Sprint → Full Growth Architecture</div><div class="rd">The 90-day plan will naturally reference things BrandMethod can execute. The upsell is inside the deliverable. Just point to it.</div></div>
+  <div class="rule" style="margin-bottom:2rem"><div class="rt"><i class="ti ti-robot"></i> 🤖 Automation Kickstart → Methodas OS</div><div class="rd">After session 2, clients feel the gap between knowing what to do and having it fully built. That's when you introduce Methodas as the platform that runs it all.</div></div>
+
+  <div class="sl"><div class="sl-ic a"><i class="ti ti-shield-exclamation"></i></div><div class="sl-name">⚠️ Refund handling protocol</div><div class="sl-line"></div></div>
+  <div class="rule a"><div class="rt"><i class="ti ti-alert-triangle"></i> If a client requests a refund</div><div class="rd">1️⃣ Verify if claim falls under a valid reason (missed deadline, quality failure, undelivered scope).<br>2️⃣ If valid — process within 5 business days. No argument, no ego.<br>3️⃣ If not valid — respond calmly with the exact terms they agreed to at purchase. Never argue. Just reference the terms and close it.</div></div>
+  <div class="rule a"><div class="rt"><i class="ti ti-lock"></i> How to protect against bad-faith claims</div><div class="rd">✅ Every milestone needs written client approval before proceeding.<br>✅ Screenshot or email approval counts.<br>✅ Approved milestone = cannot be refunded.<br>✅ Project clock starts from questionnaire submission — NOT payment date.<br>✅ If client delays questionnaire beyond 5 business days, the guarantee window adjusts accordingly.</div></div>
+
+</div>
+</div>
+
+<!-- ══════════════════════
+     PAGE 4 — METHODAS PRODUCTS
+══════════════════════ -->
+<div id="p4" class="pg">
+<div class="wrap">
+
+  <div class="ph">
+    <div class="ph-eye"><i class="ti ti-package"></i> Page 4 of 5 — Methodas Products</div>
+    <h1 class="ph-h">All Methodas <em class="t">products and offers</em></h1>
+    <p class="ph-sub">Every product in the Methodas ecosystem listed cleanly. The full funnel flow and pyramid is on the Flow & Funnel page.</p>
+    <div class="ph-tag info"><i class="ti ti-circuit-cell"></i> Methodas platform — education + product</div>
+  </div>
+
+  <div class="sl"><div class="sl-ic g"><i class="ti ti-gift"></i></div><div class="sl-name">🎁 Lead Generator — free</div><div class="sl-line"></div></div>
+  <div class="plist">
+    <div class="pitem"><div class="pitem-ic" style="background:var(--gl);color:var(--green)"><i class="ti ti-file-description"></i></div><div style="flex:1"><div class="pitem-name">Company Profile Light</div><div class="pitem-desc">Sample company profile showing structure, layout, and best practice. Reference + inspiration for founders.</div></div><div class="pitem-price" style="color:var(--green)">FREE</div></div>
+    <div class="pitem"><div class="pitem-ic" style="background:var(--gl);color:var(--green)"><i class="ti ti-layout"></i></div><div style="flex:1"><div class="pitem-name">Website Framework Light</div><div class="pitem-desc">The exact page structure and conversion logic behind every BrandMethod client website.</div></div><div class="pitem-price" style="color:var(--green)">FREE</div></div>
+    <div class="pitem"><div class="pitem-ic" style="background:var(--gl);color:var(--green)"><i class="ti ti-target"></i></div><div style="flex:1"><div class="pitem-name">Brand Positioning Guide</div><div class="pitem-desc">Light version of the BrandMethod positioning framework. Understand where your brand sits.</div></div><div class="pitem-price" style="color:var(--green)">FREE</div></div>
+  </div>
+
+  <div class="sl"><div class="sl-ic a"><i class="ti ti-shopping-bag"></i></div><div class="sl-name">🛍️ Micro Offer — low-ticket products</div><div class="sl-line"></div></div>
+  <div class="plist">
+    <div class="pitem"><div class="pitem-ic" style="background:var(--al);color:var(--amber)"><i class="ti ti-book"></i></div><div style="flex:1"><div class="pitem-name">Brand Book Sample — 2 real examples</div><div class="pitem-desc">2 real brand book samples showing what a professional brand book looks like. Upsells to full branding package.</div></div><div class="pitem-price" style="color:var(--amber)">RM 229</div></div>
+    <div class="pitem"><div class="pitem-ic" style="background:var(--al);color:var(--amber)"><i class="ti ti-world"></i></div><div style="flex:1"><div class="pitem-name">Website Walkthrough — 2 samples</div><div class="pitem-desc">2 sample website walkthroughs with commentary on the strategy behind high-converting sites.</div></div><div class="pitem-price" style="color:var(--amber)">RM 129</div></div>
+    <div class="pitem"><div class="pitem-ic" style="background:var(--al);color:var(--amber)"><i class="ti ti-building"></i></div><div style="flex:1"><div class="pitem-name">Company Profile Walkthrough — 2 samples</div><div class="pitem-desc">2 real company profile walkthroughs with commentary on what works and why.</div></div><div class="pitem-price" style="color:var(--amber)">RM 129</div></div>
+    <div class="pitem"><div class="pitem-ic" style="background:var(--al);color:var(--amber)"><i class="ti ti-file-invoice"></i></div><div style="flex:1"><div class="pitem-name">Proposal + Quotation Templates</div><div class="pitem-desc">Ready-to-use professionally designed templates. Plug and play.</div></div><div class="pitem-price" style="color:var(--amber)">RM 99</div></div>
+    <div class="pitem"><div class="pitem-ic" style="background:var(--al);color:var(--amber)"><i class="ti ti-file-text"></i></div><div style="flex:1"><div class="pitem-name">Contract Template</div><div class="pitem-desc">Standard service agreement template for creatives and agencies. Professionally structured.</div></div><div class="pitem-price" style="color:var(--amber)">RM 99</div></div>
+  </div>
+
+  <div class="sl"><div class="sl-ic b"><i class="ti ti-school"></i></div><div class="sl-name">🎓 Courses — 1–3 hrs each</div><div class="sl-line"></div></div>
+  <div class="plist">
+    <div class="pitem"><div class="pitem-ic" style="background:var(--bl);color:var(--blue)"><i class="ti ti-vector-triangle"></i></div><div style="flex:1"><div class="pitem-name">Logo Creation Process</div><div class="pitem-desc">The exact logo creation methodology used at BrandMethod. From brief to final mark. Lifetime access + monthly updates.</div></div><div class="pitem-price" style="color:var(--blue)">RM 499</div></div>
+    <div class="pitem"><div class="pitem-ic" style="background:var(--bl);color:var(--blue)"><i class="ti ti-target"></i></div><div style="flex:1"><div class="pitem-name">Brand Strategy Course</div><div class="pitem-desc">Messaging, strategy, and positioning. The full BrandMethod brand strategy framework taught step by step.</div></div><div class="pitem-price" style="color:var(--blue)">RM 499</div></div>
+    <div class="pitem"><div class="pitem-ic" style="background:var(--bl);color:var(--blue)"><i class="ti ti-book-2"></i></div><div style="flex:1"><div class="pitem-name">Brand Book Mastery</div><div class="pitem-desc">Build a professional brand book from scratch. BrandMethod frameworks + 10 sample brand books included.</div></div><div class="pitem-price" style="color:var(--blue)">RM 699</div></div>
+    <div class="pitem"><div class="pitem-ic" style="background:var(--bl);color:var(--blue)"><i class="ti ti-message-2"></i></div><div style="flex:1"><div class="pitem-name">Brand Positioning Module</div><div class="pitem-desc">Deep dive into positioning theory, category design, and messaging architecture.</div></div><div class="pitem-price" style="color:var(--blue)">RM 499</div></div>
+    <div class="pitem"><div class="pitem-ic" style="background:var(--bl);color:var(--blue)"><i class="ti ti-video"></i></div><div style="flex:1"><div class="pitem-name">Content Creation Module</div><div class="pitem-desc">Strategy, formats, platform playbooks, and production workflow. Build a content system that works without you.</div></div><div class="pitem-price" style="color:var(--blue)">RM 179</div></div>
+  </div>
+
+  <div class="sl"><div class="sl-ic b"><i class="ti ti-infinity"></i></div><div class="sl-name">♾️ Lifetime Bundles</div><div class="sl-line"></div></div>
+  <div class="plist">
+    <div class="pitem" style="border-color:var(--bb);background:var(--bl)"><div class="pitem-ic" style="background:var(--bm);color:var(--blue)"><i class="ti ti-packages"></i></div><div style="flex:1"><div class="pitem-name">All Resources — Standard <span class="ptag" style="background:var(--bm);color:var(--blue)">LIFETIME</span></div><div class="pitem-desc">Brand strategy, positioning, company profiles, website framework, proposal + quotation templates. All lifetime updates.</div></div><div class="pitem-price" style="color:var(--blue)">RM 899</div></div>
+    <div class="pitem" style="border-color:var(--bb);background:var(--bl)"><div class="pitem-ic" style="background:var(--bm);color:var(--blue)"><i class="ti ti-crown"></i></div><div style="flex:1"><div class="pitem-name">All Resources — Premium <span class="ptag" style="background:var(--bm);color:var(--blue)">LIFETIME</span></div><div class="pitem-desc">Everything in Standard + logo creation course + brand book mastery + all future modules free forever.</div></div><div class="pitem-price" style="color:var(--blue)">RM 1,299</div></div>
+  </div>
+
+  <div class="sl"><div class="sl-ic p"><i class="ti ti-users"></i></div><div class="sl-name">👥 Do It With You — webinar + membership</div><div class="sl-line"></div></div>
+  <div class="plist">
+    <div class="pitem" style="border-color:var(--pb);background:var(--pl)"><div class="pitem-ic" style="background:var(--pb);color:var(--purple)"><i class="ti ti-presentation"></i></div><div style="flex:1"><div class="pitem-name">Do It With You Program</div><div class="pitem-desc">Step-by-step live webinar + coaching + bonuses. Entry: RM200–RM2,000 (after discount). Membership: RM25,000/yr. Renew: RM5,000/yr.</div></div><div class="pitem-price" style="color:var(--purple)">RM200 – RM25,000</div></div>
+  </div>
+
+  <div class="sl"><div class="sl-ic a"><i class="ti ti-handshake"></i></div><div class="sl-name">🤝 Partnership</div><div class="sl-line"></div></div>
+  <div class="plist">
+    <div class="pitem" style="border-color:var(--ab);background:var(--al)"><div class="pitem-ic" style="background:var(--ab);color:var(--amber)"><i class="ti ti-chart-pie"></i></div><div style="flex:1"><div class="pitem-name">Strategic Partnership Program</div><div class="pitem-desc">Use BrandMethod and Methodas as leverage to win bigger projects. Percentage share + upfront payment arrangement.</div></div><div class="pitem-price" style="color:var(--amber)">Negotiated</div></div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════
+     PAGE 5 — FRAMEWORKS
+══════════════════════ -->
+<div id="p5" class="pg">
+<div class="wrap">
+
+  <div class="ph">
+    <div class="ph-eye"><i class="ti ti-circuit-cell"></i> Page 5 of 5 — Frameworks & Modules</div>
+    <h1 class="ph-h">Proprietary frameworks — <em class="t">fill in by Bazil</em></h1>
+    <p class="ph-sub">The BrandMethod IP delivered per service and per Methodas course. Placeholders set up — drop in your actual framework names and module detail.</p>
+    <div class="ph-tag int"><i class="ti ti-edit"></i> 📝 To be completed by Bazil — all placeholders ready</div>
+  </div>
+
+  <div class="sl"><div class="sl-ic t"><i class="ti ti-tool"></i></div><div class="sl-name">⚙️ Service delivery frameworks — BrandMethod</div><div class="sl-line"></div></div>
+  <div class="fwg">
+    <div class="fw"><div class="fw-svc"><i class="ti ti-vector-triangle"></i> 🎨 Logo</div><div class="fw-name">Logo Strategy Framework</div><div class="fw-ph">Add your logo development methodology — how you go from brief to concept to final mark.</div><div class="fw-mod"><div class="fw-mod-num">1</div>Brief + direction</div><div class="fw-mod"><div class="fw-mod-num">2</div>Concept exploration</div><div class="fw-mod"><div class="fw-mod-num">3</div>Refinement + delivery</div></div>
+    <div class="fw"><div class="fw-svc"><i class="ti ti-palette"></i> 🖌️ Branding</div><div class="fw-name">Brand Architecture Framework</div><div class="fw-ph">Add your brand strategy methodology — positioning, messaging, identity system build process.</div><div class="fw-mod"><div class="fw-mod-num">1</div>Discovery + audit</div><div class="fw-mod"><div class="fw-mod-num">2</div>Positioning strategy</div><div class="fw-mod"><div class="fw-mod-num">3</div>Identity system build</div><div class="fw-mod"><div class="fw-mod-num">4</div>Brand book delivery</div></div>
+    <div class="fw"><div class="fw-svc"><i class="ti ti-world"></i> 🌐 Website</div><div class="fw-name">Conversion Web Framework</div><div class="fw-ph">Add your website strategy process — brief to wireframe to live site and conversion logic.</div><div class="fw-mod"><div class="fw-mod-num">1</div>Strategy + sitemap</div><div class="fw-mod"><div class="fw-mod-num">2</div>Copywriting + design</div><div class="fw-mod"><div class="fw-mod-num">3</div>Build + QA</div><div class="fw-mod"><div class="fw-mod-num">4</div>Launch + handover</div></div>
+    <div class="fw"><div class="fw-svc"><i class="ti ti-device-mobile"></i> 📱 App</div><div class="fw-name">Product Build Framework</div><div class="fw-ph">Add your app development process — discovery, design, build, test, launch and support.</div><div class="fw-mod"><div class="fw-mod-num">1</div>Discovery + scoping</div><div class="fw-mod"><div class="fw-mod-num">2</div>UI/UX design</div><div class="fw-mod"><div class="fw-mod-num">3</div>Development sprints</div><div class="fw-mod"><div class="fw-mod-num">4</div>QA + launch</div></div>
+    <div class="fw"><div class="fw-svc"><i class="ti ti-chart-arrows"></i> 📊 Strategy</div><div class="fw-name">Growth Architecture Framework</div><div class="fw-ph">Add the BrandMethod Growth Architecture methodology — the proprietary framework behind every strategy engagement.</div><div class="fw-mod"><div class="fw-mod-num">1</div>Business audit</div><div class="fw-mod"><div class="fw-mod-num">2</div>Market + positioning</div><div class="fw-mod"><div class="fw-mod-num">3</div>Growth roadmap</div><div class="fw-mod"><div class="fw-mod-num">4</div>90-day execution plan</div></div>
+    <div class="fw"><div class="fw-svc"><i class="ti ti-robot"></i> 🤖 Automation</div><div class="fw-name">Automation OS Framework</div><div class="fw-ph">Add the 4-session framework — what each session covers, AI tools introduced, SOPs built, client walkaway per session.</div><div class="fw-mod"><div class="fw-mod-num">1</div>Business audit + gaps</div><div class="fw-mod"><div class="fw-mod-num">2</div>AI tools setup</div><div class="fw-mod"><div class="fw-mod-num">3</div>SOP + workflow build</div><div class="fw-mod"><div class="fw-mod-num">4</div>System install + handover</div></div>
+  </div>
+
+  <div class="divl"></div>
+
+  <div class="sl"><div class="sl-ic t"><i class="ti ti-school"></i></div><div class="sl-name">🎓 Methodas course modules — curriculum to build</div><div class="sl-line"></div></div>
+  <div class="fwg">
+    <div class="fw"><div class="fw-svc"><i class="ti ti-target"></i> 🎯 Course Module</div><div class="fw-name">Brand Positioning Module</div><div class="fw-ph">Add the full curriculum — lessons, exercises, frameworks. What does a student walk away knowing and able to do?</div><div class="fw-mod"><div class="fw-mod-num">1</div>What positioning actually means</div><div class="fw-mod"><div class="fw-mod-num">2</div>Finding your category</div><div class="fw-mod"><div class="fw-mod-num">3</div>Messaging architecture</div></div>
+    <div class="fw"><div class="fw-svc"><i class="ti ti-book-2"></i> 📚 Course Module</div><div class="fw-name">Brand Book Module</div><div class="fw-ph">Add the brand book creation curriculum — what sections, how to design each one, what makes it actually useful.</div><div class="fw-mod"><div class="fw-mod-num">1</div>Brand book structure</div><div class="fw-mod"><div class="fw-mod-num">2</div>Visual identity pages</div><div class="fw-mod"><div class="fw-mod-num">3</div>Strategy pages</div></div>
+    <div class="fw"><div class="fw-svc"><i class="ti ti-video"></i> 🎬 Course Module</div><div class="fw-name">Content Creation Module</div><div class="fw-ph">Add the content creation curriculum — strategy, formats, platform playbooks, production workflow.</div><div class="fw-mod"><div class="fw-mod-num">1</div>Content strategy</div><div class="fw-mod"><div class="fw-mod-num">2</div>Platform playbooks</div><div class="fw-mod"><div class="fw-mod-num">3</div>Production workflow</div></div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
